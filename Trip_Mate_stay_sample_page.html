@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TripMate – Munnar Stays</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    :root {
+      --primary:#4a90e2; /* pearl blue */
+      --secondary:#ffffff;
+      --bg:#f4f8fb;
+      --text-dark:#1e2a38;
+      --shadow:rgba(0,0,0,0.15);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body {
+      background:var(--bg);
+      color:var(--text-dark);
+      line-height:1.6;
+    }
+
+    header {
+      background:var(--primary);
+      color:var(--secondary);
+      text-align:center;
+      padding:40px 20px;
+      box-shadow:0 4px 10px var(--shadow);
+    }
+    header h1 {font-size:2.4rem;margin-bottom:10px;}
+    header p {font-size:1.2rem;}
+
+    section {
+      padding:50px 20px;
+      max-width:1300px;
+      margin:auto;
+    }
+    section h2 {
+      text-align:center;
+      font-size:2rem;
+      margin-bottom:30px;
+      color:var(--primary);
+    }
+
+    .slider-container {
+      position:relative;
+      overflow:hidden;
+    }
+    .slider {
+      display:flex;
+      gap:20px;
+      overflow-x:auto;
+      scroll-behavior:smooth;
+      padding:10px;
+    }
+    .slider::-webkit-scrollbar{display:none;}
+
+    .card {
+      background:var(--secondary);
+      border-radius:15px;
+      box-shadow:0 6px 18px var(--shadow);
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform 0.3s;
+      min-width:280px;
+      max-width:280px;
+      flex:0 0 auto;
+    }
+    .card:hover {transform:translateY(-6px);}
+    .card img {width:100%;height:180px;object-fit:cover;}
+    .card h3 {padding:15px;color:var(--primary);font-size:1.2rem;}
+    .details {
+      display:none;
+      padding:0 15px 20px;
+      font-size:0.9rem;
+      color:#333;
+    }
+    .details p {margin:6px 0;}
+    .card.active .details {display:block;}
+
+    .slider-btn {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:var(--primary);
+      border:none;
+      color:var(--secondary);
+      font-size:20px;
+      cursor:pointer;
+      padding:10px 14px;
+      border-radius:50%;
+      box-shadow:0 6px 12px var(--shadow);
+      transition:0.3s;
+      z-index:5;
+    }
+    .slider-btn:hover {background:#357ab7;}
+    .left {left:10px;}
+    .right {right:10px;}
+
+    footer {
+      text-align:center;
+      background:var(--primary);
+      color:var(--secondary);
+      padding:15px;
+      margin-top:40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Munnar Rooms & Stays</h1>
+    <p>Cosy homestays, budget lodges, and luxury resorts in Munnar</p>
+  </header>
+
+  <section>
+    <h2>Available Stays</h2>
+    <div class="slider-container">
+      <button class="slider-btn left" onclick="slide(-1)">‹</button>
+      <div class="slider" id="staySlider">
+
+        <!-- Example Stay Card -->
+        <div class="card" onclick="toggleDetails(this)">
+          <img src="https://munnarsafariresorts.com/wp-content/uploads/2021/08/munnar-room.jpg" alt="Munnar Safari Resort">
+          <h3>Munnar Safari Resort</h3>
+          <div class="details">
+            <p><b>Price:</b> ₹2,000 – ₹5,000 / night</p>
+            <p><b>Type:</b> Nature, Heritage, Honeymoon cottages</p>
+            <p><b>Address:</b> Chithirapuram, Munnar, Kerala 685565</p>
+            <p><b>Contact:</b> +91 94470 12345</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="toggleDetails(this)">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/149813460.jpg" alt="Tea Valley Resort">
+          <h3>Tea Valley Resort</h3>
+          <div class="details">
+            <p><b>Price:</b> ₹3,500+ / night</p>
+            <p><b>Type:</b> Mid-range resort</p>
+            <p><b>Address:</b> Pallivasal, Munnar, Kerala 685565</p>
+            <p><b>Contact:</b> +91 4865 231234</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="toggleDetails(this)">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/270470850.jpg" alt="Parakkat Nature Resort">
+          <h3>Parakkat Nature Resort</h3>
+          <div class="details">
+            <p><b>Price:</b> ₹4,500+ / night</p>
+            <p><b>Type:</b> Luxury with infinity pool</p>
+            <p><b>Address:</b> 2nd Mile, Pallivasal, Munnar, Kerala 685565</p>
+            <p><b>Contact:</b> +91 99470 67890</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="toggleDetails(this)">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/136938536.jpg" alt="The Leaf Munnar">
+          <h3>The Leaf Munnar</h3>
+          <div class="details">
+            <p><b>Price:</b> ₹5,000+ / night</p>
+            <p><b>Type:</b> Villas, family friendly</p>
+            <p><b>Address:</b> Chithirapuram, Anachal, Munnar, Kerala</p>
+            <p><b>Contact:</b> +91 96050 76543</p>
+          </div>
+        </div>
+
+        <div class="card" onclick="toggleDetails(this)">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/234593875.jpg" alt="Spice Tree Munnar">
+          <h3>Spice Tree Munnar</h3>
+          <div class="details">
+            <p><b>Price:</b> ₹9,000+ / night</p>
+            <p><b>Type:</b> Boutique luxury</p>
+            <p><b>Address:</b> Muttukad-Periakanal Road, Munnar, Kerala 685565</p>
+            <p><b>Contact:</b> +91 94477 55661</p>
+          </div>
+        </div>
+
+        <!-- 🔽 You can keep adding more cards (20+ stays) in the same format -->
+
+      </div>
+      <button class="slider-btn right" onclick="slide(1)">›</button>
+    </div>
+  </section>
+
+  <footer>
+
+  </footer>
+
+  <script>
+    function toggleDetails(card){
+      card.classList.toggle("active");
+    }
+    function slide(direction){
+      const slider=document.getElementById("staySlider");
+      const scrollAmount=320;
+      slider.scrollBy({left:direction*scrollAmount,behavior:'smooth'});
+    }
+  </script>
+
+</body>
+</html                                                                                <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Munnar Bike Rentals — TripMate</title>
+<style>
+  :root{
+    --brand-yellow:#FFC107;
+    --ring:rgba(255,193,7,.35);
+    --bg-dark:#071a2b;
+    --bg-gradient:linear-gradient(180deg,#051421 0%,#071a2b 60%,#081c30 100%);
+    --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{
+    background:var(--bg-gradient);
+    color:var(--white);
+    line-height:1.5;
+  }
+
+  header{
+    padding:20px;text-align:center;
+  }
+  header h1{
+    font-size:2rem;color:var(--brand-yellow);
+    text-shadow:0 0 10px var(--ring);
+  }
+  header p{color:#cfd8dc;}
+
+  .wrap{
+    display:grid;
+    grid-template-columns:1fr 380px;
+    gap:20px;
+    max-width:1200px;
+    margin:20px auto;
+    padding:10px;
+  }
+
+  /* Cards */
+  .cards{
+    display:grid;
+    gap:15px;
+  }
+  .card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(14px);
+    border-radius:15px;
+    padding:15px;
+    cursor:pointer;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 28px rgba(255,193,7,0.3);
+  }
+  .card h3{color:var(--brand-yellow);}
+  .card p{font-size:14px;color:#cfd8dc;}
+
+  /* Details */
+  .details{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(14px);
+    border-radius:15px;
+    padding:20px;
+    min-height:300px;
+  }
+  .details h2{color:var(--brand-yellow);margin-bottom:10px;}
+  .details p{color:#e0e0e0;margin:6px 0;}
+
+  .btn{
+    display:inline-block;
+    margin-top:12px;
+    padding:8px 14px;
+    border-radius:10px;
+    border:none;
+    background:var(--brand-yellow);
+    color:#0b2142;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+  }
+  .btn:hover{background:#ffb300;}
+  
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Bike Rentals in Munnar</h1>
+    <p>Tap a rental to view full details</p>
+  </header>
+
+  <div class="wrap">
+    <!-- List -->
+    <div class="cards" id="rentals-list"></div>
+
+    <!-- Details -->
+    <div class="details" id="details">
+      <h2>Select a Rental</h2>
+      <p>Details will appear here.</p>
+    </div>
+  </div>
+
+<script>
+  const rentals = [
+    {name:"Gokulam Bike Rental", tag:"Scooters & Bikes", address:"Near HATC Stadium, Old Munnar", phone:"+91-94472-37165", notes:"Well-maintained fleet"},
+    {name:"Shalom Bike Rentals", tag:"Local rental", address:"MG Road, Munnar", phone:"Via Justdial", notes:"Popular local option"},
+    {name:"Sukuto Rentals", tag:"Activa / Pulsar / RE", address:"Munnar town", phone:"+91-88844-14400", notes:"24×7 service"},
+    {name:"Nanni Bike Rentals", tag:"Tours & Rentals", address:"Top Station area", phone:"Contact via site", notes:"Good for multi-day bookings"},
+    {name:"Universal Adventures", tag:"Budget rentals", address:"Munnar", phone:"Via website", notes:"Bikes from ₹399/day"},
+    {name:"Bike Rental Munnar (Opp. KSRTC)", tag:"Local shop", address:"Opp. KSRTC bus stand", phone:"+91 94473 03119", notes:"Good for tourists by bus"},
+  ];
+
+  const listEl=document.getElementById("rentals-list");
+  const details=document.getElementById("details");
+
+  rentals.forEach((r,i)=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`<h3>${r.name}</h3><p>${r.tag}</p>`;
+    card.onclick=()=>showDetails(r);
+    listEl.appendChild(card);
+  });
+
+  function showDetails(r){
+    details.innerHTML=`
+      <h2>${r.name}</h2>
+      <p><b>Type:</b> ${r.tag}</p>
+      <p><b>Address:</b> ${r.address}</p>
+      <p><b>Phone:</b> ${r.phone}</p>
+      <p><b>Notes:</b> ${r.notes}</p>
+      <button class="btn" onclick="window.location.href='tel:${r.phone.replace(/[^\\d+]/g,'')}'">Call</button>
+    `;
+  }
+</script>
+</body>
+</html>                                       

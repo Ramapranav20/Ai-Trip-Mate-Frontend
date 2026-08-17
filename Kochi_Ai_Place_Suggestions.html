@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TripMate – Kochi Tourist & Hidden Spots</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    :root{
+      --brand-yellow:#FFC107;
+      --ring:rgba(255,193,7,.35);
+      --bg-dark:#071a2b;
+      --bg-gradient:linear-gradient(180deg,#051421 0%,#071a2b 60%,#081c30 100%);
+      --white:#ffffff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body{
+      background:var(--bg-gradient);
+      color:var(--white);
+      line-height:1.5;
+    }
+
+    /* Hero */
+    .hero{
+      height:80vh;
+      background:url("https://upload.wikimedia.org/wikipedia/commons/1/16/Kochi_Chinese_Fishing_Nets.jpg") center/cover no-repeat;
+      display:flex;justify-content:center;align-items:center;text-align:center;
+      position:relative;color:var(--white);
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;
+      background:rgba(7,26,43,0.6);
+    }
+    .hero-content{position:relative;z-index:2;max-width:800px;padding:0 15px;}
+    .hero h1{
+      font-size:3rem;font-weight:700;
+      text-shadow:0 0 12px var(--ring);
+    }
+    .hero p{
+      margin-top:1rem;font-size:1.2rem;color:#e0e0e0;
+    }
+    .hero img{
+      margin-top:20px;
+      max-width:100%;
+      border-radius:15px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.5);
+      border:4px solid rgba(255,193,7,0.6);
+    }
+
+    /* Sections */
+    section{padding:60px 20px;max-width:1300px;margin:auto;}
+    section h2{
+      font-size:2rem;color:var(--brand-yellow);text-align:center;margin-bottom:30px;
+      text-shadow:0 0 10px var(--ring);
+    }
+
+    /* Slider */
+    .slider-container{position:relative;overflow:hidden;}
+    .slider{
+      display:flex;gap:20px;overflow-x:auto;scroll-behavior:smooth;padding:20px;
+    }
+    .slider::-webkit-scrollbar{display:none;}
+
+    /* Cards */
+    .card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter:blur(14px);
+      border-radius:15px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.5);
+      min-width:280px;max-width:280px;flex:0 0 auto;
+      transition:transform 0.3s,box-shadow 0.3s;
+      overflow:hidden;
+    }
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 16px 32px rgba(255,193,7,0.35);
+    }
+    .card img{width:100%;height:180px;object-fit:cover;}
+    .card h3{
+      padding:12px;color:var(--brand-yellow);font-size:18px;
+    }
+    .card p{padding:0 12px 15px;color:#cfd8dc;font-size:14px;}
+
+    /* Slider buttons */
+    .slider-btn{
+      position:absolute;top:50%;transform:translateY(-50%);
+      background:var(--brand-yellow);border:none;color:#0b2142;
+      font-size:22px;cursor:pointer;padding:10px 14px;border-radius:50%;
+      z-index:5;box-shadow:0 6px 20px rgba(255,193,7,0.35);
+      transition:all .3s ease;
+    }
+    .slider-btn:hover{
+      background:#ffb300;transform:translateY(-50%) scale(1.1);
+    }
+    .left{left:10px;}
+    .right{right:10px;}
+
+    /* Footer */
+    footer{
+      background:#0b2142;color:var(--white);
+      text-align:center;padding:15px;font-size:14px;margin-top:40px;
+      border-top:1px solid rgba(255,255,255,.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Explore Kochi</h1>
+      <p>The Queen of the Arabian Sea – a cultural mix of tradition, history, and coastal charm.</p>
+      <!-- Hero Image -->
+      <img src="images/kochi-hero.jpeg" alt="Kochi Scenic View">
+    </div>
+  </section>
+
+  <!-- Tourist Spots -->
+  <section>
+    <h2>Top Tourist Spots</h2>
+    <div class="slider-container">
+      <button class="slider-btn left" onclick="slide('tourist', -1)">‹</button>
+      <div class="slider" id="tourist">
+        <div class="card"><img src="images/chinese-nets.jpeg"><h3>Chinese Fishing Nets</h3></div>
+        <div class="card"><img src="images/mattancherry.jpeg"><h3>Mattancherry Palace</h3></div>
+        <div class="card"><img src="images/jew-town.jpeg"><h3>Jew Town & Synagogue</h3></div>
+        <div class="card"><img src="images/marine-drive.jpeg"><h3>Marine Drive</h3></div>
+        <div class="card"><img src="images/fort-kochi.jpeg"><h3>Fort Kochi Beach</h3></div>
+      </div>
+      <button class="slider-btn right" onclick="slide('tourist', 1)">›</button>
+    </div>
+  </section>
+
+  <!-- Hidden Gems -->
+  <section>
+    <h2>Hidden Gems</h2>
+    <div class="slider-container">
+      <button class="slider-btn left" onclick="slide('hidden', -1)">‹</button>
+      <div class="slider" id="hidden">
+        <div class="card"><img src="images/kadamakkudy.jpeg"><h3>Kadamakkudy Islands</h3></div>
+        <div class="card"><img src="images/mangrove-forest.jpeg"><h3>Puthuvype Mangrove Forest</h3></div>
+        <div class="card"><img src="images/bolgatty.jpeg"><h3>Bolgatty Palace</h3></div>
+        <div class="card"><img src="images/kumbalangi.jpeg"><h3>Kumbalangi Village</h3></div>
+      </div>
+      <button class="slider-btn right" onclick="slide('hidden', 1)">›</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+  
+  </footer>
+
+  <script>
+    function slide(id, direction){
+      const slider=document.getElementById(id);
+      const scrollAmount=320;
+      slider.scrollBy({left:direction*scrollAmount,behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
