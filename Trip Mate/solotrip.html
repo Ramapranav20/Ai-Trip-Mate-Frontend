@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripMate - Trip Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand-yellow:#FFC107;
+      --brand-blue:#0D6E8B;
+      --ink:#0e2a47;
+      --card:#0f3753;
+      --bg:#071a2b;
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box;}
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--white);
+      background: linear-gradient(180deg, #051421 0%, #071a2b 60%, #081c30 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .logo img {
+      width: 42px;
+      height: 42px;
+    }
+
+    .logo span {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--brand-yellow);
+      letter-spacing: 1px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.45);
+      min-height: 500px;
+    }
+
+    .card img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55);
+      z-index: 1;
+    }
+
+    .overlay {
+      position: relative;
+      z-index: 2;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 20px;
+      height: 100%;
+    }
+
+    .overlay h2 {
+      margin-bottom: 5px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--brand-yellow);
+      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+    }
+
+    label {
+      text-align: left;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: -12px;
+      color: var(--white);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    }
+
+    select, input {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      background: rgba(255,255,255,0.95);
+      color: #222;
+      width: 100%;
+    }
+
+    .date-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .date-group div {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--brand-yellow);
+      color: #222;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #ffb300;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+  <script>
+if (!localStorage.getItem("tripmateLoggedIn")) {
+  window.location.href = "login.html";
+}
+</script>
+  <div class="container">
+
+    <!-- TripMate Branding -->
+    <div class="logo">
+      <img src="https://img.icons8.com/color/96/airplane-take-off.png" alt="TripMate Logo">
+      <span>TripMate</span>
+    </div>
+
+    <!-- Card with Full Background Image -->
+    <div class="card">
+      <!-- Try this scenic solo travel vibe image -->
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Solo Travel">
+      <div class="overlay">
+        <h2>📝 Trip Details</h2>
+
+        <!-- Destination -->
+        <div>
+          <label for="destination">Destination</label>
+          <select id="destination">
+            <option value="">Select Destination</option>
+            <option>Varkala</option>
+            <option>Wayanad</option>
+            <option>Munnar</option>
+            <option>Allapey</option>
+            <option>vagamon</option>
+          </select>
+        </div>
+
+        <!-- Date -->
+        <div class="date-group">
+          <div>
+            <label for="from">From</label>
+            <input type="date" id="from">
+          </div>
+          <div>
+            <label for="to">To</label>
+            <input type="date" id="to">
+          </div>
+        </div>
+
+        <!-- Budget -->
+        <div>
+          <label for="budget">Budget Range</label>
+          <select id="budget">
+            <option value="">Select Budget</option>
+            <option value="low">₹10,000 – ₹25,000</option>
+            <option value="mid">₹25,000 – ₹50,000</option>
+            <option value="high">₹50,000+</option>
+          </select>
+        </div>
+
+        <!-- Continue button connected -->
+        <button class="btn" onclick="window.location.href='solohome.html'">Continue ➝</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripMate – Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(180deg,#051421,#071a2b,#081c30);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  color:white;
+}
+
+.container{
+  background:rgba(255,255,255,0.08);
+  padding:2.5rem;
+  border-radius:20px;
+  width:100%;
+  max-width:420px;
+  text-align:center;
+  backdrop-filter:blur(14px);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+h2{
+  margin-bottom:1.8rem;
+  font-size:1.8rem;
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:1.2rem;
+}
+
+input{
+  width:100%;
+  padding:1rem;
+  border:none;
+  border-radius:14px;
+  background:rgba(255,255,255,.12);
+  color:white;
+  font-size:1rem;
+}
+
+input::placeholder{
+  color:#b0bec5;
+}
+
+button{
+  width:100%;
+  padding:1rem;
+  border:none;
+  border-radius:50px;
+  font-weight:600;
+  font-size:1rem;
+  background:#FFC107;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+a{
+  color:#ffd54f;
+  text-decoration:none;
+  font-weight:600;
+}
+
+p{
+  margin-top:1.5rem;
+}
+</style>
+</head>
+
+<body>
+  <script>
+if (localStorage.getItem("tripmateLoggedIn")) {
+  window.location.href = "homepage.html";
+}
+</script>
+
+<div class="container">
+  <h2>Welcome Back 👋</h2>
+
+  <form id="loginForm">
+    <input type="email" placeholder="Email" required>
+    <input type="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Don’t have an account? <a href="signup.html">Register</a></p>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const email = e.target[0].value.trim();
+  const password = e.target[1].value.trim();
+
+  const storedUser = JSON.parse(localStorage.getItem("tripmateUser"));
+
+  // If no account exists
+  if (!storedUser) {
+    alert("No account found. Please sign up first.");
+    return;
+  }
+
+  // If email is wrong
+  if (email !== storedUser.email) {
+    alert("Invalid email address.");
+    return;
+  }
+
+  // If password is wrong
+  if (password !== storedUser.password) {
+    alert("Incorrect password.");
+    return;
+  }
+
+  // If everything is correct
+  localStorage.setItem("tripmateLoggedIn", "true");
+  window.location.href = "homepage.html";
+});
+</script>
+
+</body>
+</html>

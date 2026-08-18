@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Features - TripMate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #041320, #0a2742);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 30px;
+      color: #a9bed3;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.6), 0 0 20px rgba(0,180,255,0.6);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.8));
+      color: #fff;
+      padding: 15px;
+      transition: background 0.3s ease;
+    }
+
+    .card:hover .overlay {
+      background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.9));
+    }
+
+    .overlay h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .overlay p {
+      margin: 5px 0 0;
+      font-size: 0.9rem;
+      color: #ddd;
+    }
+
+    @media(max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+if (!localStorage.getItem("tripmateLoggedIn")) {
+  window.location.href = "login.html";
+}
+</script>
+  <h1>Business</h1>
+  <p>Manage your business trips efficiently with our suite of planning, safety and team features.</p>
+
+  <div class="grid">
+    <!-- Corporate Stays -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\room.jpeg" alt="Corporate Stays">
+      <div class="overlay">
+        <h3>Corporate Stays</h3>
+        <p>Hotels, meeting rooms</p>
+      </div>
+    </div>
+
+    <!-- Flight Upgrades -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\flight.jpeg" alt="Flight Upgrades">
+      <div class="overlay">
+        <h3>Flight Upgrades</h3>
+        <p>Priority boarding, lounge access</p>
+      </div>
+    </div>
+
+    <!-- Expense Manager -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\expenses.jpeg" alt="Expense Manager">
+      <div class="overlay">
+        <h3>Expense Manager</h3>
+        <p>Expense reports, reimbursements</p>
+      </div>
+    </div>
+
+    <!-- Team Itinerary Sync -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\tean.jpeg" alt="Team Itinerary Sync">
+      <div class="overlay">
+        <h3>Team Itinerary Sync</h3>
+        <p>Share schedules, meetings</p>
+      </div>
+    </div>
+
+    <!-- Smart Reminders -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\remainder.jpeg" alt="Smart Reminders">
+      <div class="overlay">
+        <h3>Smart Reminders</h3>
+        <p>Alerts for meetings, flights</p>
+      </div>
+    </div>
+
+    <!-- AI Roamy Business -->
+    <div class="card">
+      <img src="https://source.unsplash.com/400x300/?robot" alt="AI Roamy Business">
+      <div class="overlay">
+        <h3>AI Roamy Business</h3>
+        <p>Your virtual travel assistant</p>
+      </div>
+    </div>
+
+    <!-- SOS -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\sos.jpeg" alt="SOS">
+      <div class="overlay">
+        <h3>SOS / Emergency</h3>
+        <p>One-tap alerts & location sharing</p>
+      </div>
+    </div>
+
+    <!-- Maps -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\maps.jpeg" alt="Maps">
+      <div class="overlay">
+        <h3>Maps</h3>
+        <p>Navigation, routes</p>
+      </div>
+    </div>
+
+    <!-- Near Me -->
+    <div class="card">
+      <img src="C:\Users\faroo\OneDrive\Desktop\tripmate sih\nearme.jpeg" alt="Near Me">
+      <div class="overlay">
+        <h3>Near Me</h3>
+        <p>Hotels, restaurants, services</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

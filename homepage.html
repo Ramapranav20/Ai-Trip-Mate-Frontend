@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripMate – Smart & Safe Journeys</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+html,body{
+margin:0;
+padding:0;
+overflow-x:hidden;
+background:linear-gradient(180deg,#051421 0%,#071a2b 60%,#081c30 100%);
+font-family:Poppins,sans-serif;
+color:white;
+}
+
+/* NAV */
+
+.nav{
+position:sticky;
+top:0;
+background:rgba(7,26,43,.9);
+backdrop-filter:blur(8px);
+z-index:30;
+}
+
+.nav-inner{
+max-width:1200px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px 20px;
+}
+
+.brand{
+font-weight:700;
+font-size:1.2rem;
+}
+
+.profile-icon{
+width:28px;
+height:28px;
+border-radius:50%;
+background:#FFC107;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#0b2142;
+font-weight:700;
+}
+
+/* HERO */
+
+.hero{
+max-width:1200px;
+margin:40px auto;
+padding:0 20px;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:26px;
+align-items:center;
+}
+
+.title{
+font-size:3rem;
+font-weight:800;
+}
+
+.lead{
+color:#c9d6e2;
+margin-top:10px;
+}
+
+.cta-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+max-width:420px;
+}
+
+.cta-grid .full{
+grid-column:span 2;
+}
+
+.btn{
+border:none;
+padding:14px 20px;
+border-radius:16px;
+cursor:pointer;
+font-weight:700;
+background:#FFC107;
+color:#0b2142;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.hero-card{
+height:360px;
+border-radius:24px;
+overflow:hidden;
+background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600') center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-card p{
+font-size:1.6rem;
+font-weight:700;
+background:rgba(0,0,0,.4);
+padding:10px 20px;
+border-radius:12px;
+}
+
+/* ROWS */
+
+.row{
+width:100%;
+margin:60px 0;
+}
+
+.row h3{
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+margin-bottom:16px;
+}
+
+/* CAROUSEL */
+
+.carousel{
+overflow:hidden;
+position:relative;
+}
+
+/* ANIMATION */
+
+@keyframes scroll-left{
+0%{transform:translateX(100%);}
+100%{transform:translateX(-100%);}
+}
+
+@keyframes scroll-right{
+0%{transform:translateX(-100%);}
+100%{transform:translateX(100%);}
+}
+
+.rail{
+display:flex;
+gap:14px;
+width:max-content;
+animation:scroll-left 25s linear infinite;
+}
+
+.rail.reverse{
+animation:scroll-right 25s linear infinite;
+}
+
+/* CARDS */
+
+.card{
+flex:0 0 220px;
+height:150px;
+border-radius:18px;
+overflow:hidden;
+position:relative;
+background:#0f3753;
+}
+
+.thumb{
+position:absolute;
+inset:0;
+background-size:cover;
+background-position:center;
+}
+
+.grad{
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7));
+}
+
+.label{
+position:absolute;
+bottom:10px;
+left:10px;
+font-weight:600;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px 0;
+opacity:.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+<div class="nav-inner">
+
+<div class="brand">TripMate</div>
+
+<div style="display:flex;gap:15px;align-items:center;">
+<button onclick="logout()" style="padding:6px 12px;border:none;border-radius:10px;background:#FFC107;font-weight:600;">Logout</button>
+<div class="profile-icon">👤</div>
+</div>
+
+</div>
+</nav>
+
+
+<section class="hero">
+
+<div>
+
+<h1 class="title">Plan. Book. Travel.<br>All-in-one — with AI.</h1>
+
+<p class="lead">
+TripMate builds a smart itinerary, keeps you safe with live alerts,
+and turns your journey into beautiful memories.
+</p>
+
+<div class="cta-grid">
+
+<button class="btn" onclick="location.href='createtrip.html'">Create Trip</button>
+<button class="btn" onclick="map()">Map</button>
+<button class="btn full">AI Guidance</button>
+
+</div>
+
+</div>
+
+<div class="hero-card">
+<p>Calm, immersive travel-adventure feel</p>
+</div>
+
+</section>
+
+
+<section class="row">
+<h3>Popular Now</h3>
+
+<div class="carousel">
+<div class="rail">
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1548013146-72479768bada?q=80');"></div><div class="grad"></div><div class="label">Goa</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1524499982521-1ffd58dd89ea?q=80');"></div><div class="grad"></div><div class="label">Jaipur</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80');"></div><div class="grad"></div><div class="label">Manali</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1589308078059-be1415eab4a9?q=80');"></div><div class="grad"></div><div class="label">Kerala</div></div>
+
+<!-- duplicate -->
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1548013146-72479768bada?q=80');"></div><div class="grad"></div><div class="label">Goa</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1524499982521-1ffd58dd89ea?q=80');"></div><div class="grad"></div><div class="label">Jaipur</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80');"></div><div class="grad"></div><div class="label">Manali</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1589308078059-be1415eab4a9?q=80');"></div><div class="grad"></div><div class="label">Kerala</div></div>
+
+</div>
+</div>
+</section>
+
+
+<section class="row">
+<h3>Trending Destinations</h3>
+
+<div class="carousel">
+<div class="rail reverse">
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1519125323398-675f0ddb6308?q=80');"></div><div class="grad"></div><div class="label">Ladakh</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80');"></div><div class="grad"></div><div class="label">Singapore</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80');"></div><div class="grad"></div><div class="label">Paris</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80');"></div><div class="grad"></div><div class="label">Dubai</div></div>
+
+<!-- duplicate -->
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1519125323398-675f0ddb6308?q=80');"></div><div class="grad"></div><div class="label">Ladakh</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80');"></div><div class="grad"></div><div class="label">Singapore</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80');"></div><div class="grad"></div><div class="label">Paris</div></div>
+
+<div class="card"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80');"></div><div class="grad"></div><div class="label">Dubai</div></div>
+
+</div>
+</div>
+</section>
+
+
+<footer>
+© 2026 TripMate
+</footer>
+
+
+<script>
+
+function logout(){
+localStorage.removeItem("tripmateLoggedIn");
+window.location.href="login.html";
+}
+
+function map(){
+window.open("https://maps.google.com","_blank");
+}
+
+</script>
+
+</body>
+</html>
